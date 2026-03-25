@@ -1,0 +1,112 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1782 >>
+stream
+BT
+/F1 12 Tf
+16 TL
+72 800 Td
+(Refatoracao do sistema de pedidos) Tj
+T*
+() Tj
+T*
+(O codigo original foi reorganizado sem alterar a regra de negocio.) Tj
+T*
+(O foco da refatoracao foi reduzir acoplamento, encapsular dados e) Tj
+T*
+(redistribuir responsabilidades entre classes mais coesas.) Tj
+T*
+() Tj
+T*
+(Principais melhorias aplicadas:) Tj
+T*
+() Tj
+T*
+(- Client passou a concentrar nome e email do cliente.) Tj
+T*
+(- OrderItem substituiu as listas paralelas de produto, quantidade e preco.) Tj
+T*
+(- Order encapsula o pedido e protege sua colecao interna.) Tj
+T*
+(- DiscountPolicy ficou responsavel apenas pelo calculo do desconto.) Tj
+T*
+(- InvoicePrinter passou a cuidar da exibicao da fatura.) Tj
+T*
+(- OrderSummary centraliza subtotal, desconto e total final.) Tj
+T*
+(- EmailService permaneceu como servico externo, mas a delegacao ficou) Tj
+T*
+(  escondida no metodo de confirmacao do pedido.) Tj
+T*
+(- Validacoes simples foram adicionadas para evitar estados invalidos.) Tj
+T*
+() Tj
+T*
+(Estrutura final:) Tj
+T*
+() Tj
+T*
+(- App monta o pedido e executa o fluxo principal.) Tj
+T*
+(- Client representa o cliente.) Tj
+T*
+(- Order representa o pedido.) Tj
+T*
+(- OrderItem representa cada item comprado.) Tj
+T*
+(- OrderSummary representa o resumo financeiro.) Tj
+T*
+(- DiscountPolicy calcula desconto.) Tj
+T*
+(- InvoicePrinter imprime a fatura.) Tj
+T*
+(- EmailService envia a confirmacao.) Tj
+T*
+() Tj
+T*
+(Resultado observado na execucao:) Tj
+T*
+() Tj
+T*
+(Cliente: Joao) Tj
+T*
+(1x Notebook - R$3500.0) Tj
+T*
+(2x Mouse - R$80.0) Tj
+T*
+(Subtotal: R$3660.0) Tj
+T*
+(Desconto: R$366.0) Tj
+T*
+(Total final: R$3294.0) Tj
+T*
+(Enviando e-mail para joao@email.com: Pedido recebido! Obrigado pela compra.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+0000002127 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2144
+%%EOF

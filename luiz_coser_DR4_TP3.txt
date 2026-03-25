@@ -1,0 +1,38 @@
+Refatoracao do sistema de pedidos
+
+O codigo original foi reorganizado sem alterar a regra de negocio.
+O foco da refatoracao foi reduzir acoplamento, encapsular dados e
+redistribuir responsabilidades entre classes mais coesas.
+
+Principais melhorias aplicadas:
+
+- Client passou a concentrar nome e email do cliente.
+- OrderItem substituiu as listas paralelas de produto, quantidade e preco.
+- Order encapsula o pedido e protege sua colecao interna.
+- DiscountPolicy ficou responsavel apenas pelo calculo do desconto.
+- InvoicePrinter passou a cuidar da exibicao da fatura.
+- OrderSummary centraliza subtotal, desconto e total final.
+- EmailService permaneceu como servico externo, mas a delegacao ficou
+  escondida no metodo de confirmacao do pedido.
+- Validacoes simples foram adicionadas para evitar estados invalidos.
+
+Estrutura final:
+
+- App monta o pedido e executa o fluxo principal.
+- Client representa o cliente.
+- Order representa o pedido.
+- OrderItem representa cada item comprado.
+- OrderSummary representa o resumo financeiro.
+- DiscountPolicy calcula desconto.
+- InvoicePrinter imprime a fatura.
+- EmailService envia a confirmacao.
+
+Resultado observado na execucao:
+
+Cliente: Joao
+1x Notebook - R$3500.0
+2x Mouse - R$80.0
+Subtotal: R$3660.0
+Desconto: R$366.0
+Total final: R$3294.0
+Enviando e-mail para joao@email.com: Pedido recebido! Obrigado pela compra.

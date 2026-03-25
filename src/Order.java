@@ -47,6 +47,12 @@ public class Order {
         return calculateSubtotal() - calculateDiscount();
     }
 
+    public OrderSummary summarize() {
+        double subtotal = calculateSubtotal();
+        double discount = discountPolicy.calculateDiscount(subtotal);
+        return new OrderSummary(subtotal, discount);
+    }
+
     public void sendConfirmationEmail(EmailService emailService) {
         emailService.sendEmail(client.getEmail(), buildConfirmationMessage());
     }

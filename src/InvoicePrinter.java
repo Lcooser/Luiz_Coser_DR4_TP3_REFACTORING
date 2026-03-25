@@ -1,8 +1,9 @@
 public class InvoicePrinter {
     public void print(Order order) {
+        OrderSummary summary = order.summarize();
         printClient(order);
         printItems(order);
-        printTotals(order);
+        printTotals(summary);
     }
 
     private void printClient(Order order) {
@@ -15,9 +16,9 @@ public class InvoicePrinter {
         }
     }
 
-    private void printTotals(Order order) {
-        System.out.println("Subtotal: R$" + order.calculateSubtotal());
-        System.out.println("Desconto: R$" + order.calculateDiscount());
-        System.out.println("Total final: R$" + order.calculateFinalTotal());
+    private void printTotals(OrderSummary summary) {
+        System.out.println("Subtotal: R$" + summary.getSubtotal());
+        System.out.println("Desconto: R$" + summary.getDiscount());
+        System.out.println("Total final: R$" + summary.getFinalTotal());
     }
 }
